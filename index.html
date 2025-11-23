@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Bhagyashiri Ji</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Dancing+Script:wght@700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            height: 100vh;
+            width: 100vw;
+            /* Breathing Background Animation */
+            background: linear-gradient(45deg, #0f0c29, #302b63, #24243e);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- INTRO BALLOON STYLES --- */
+        #intro-screen {
+            position: absolute;
+            z-index: 100;
+            text-align: center;
+            transition: transform 0.5s ease, opacity 0.5s ease;
+        }
+
+        .balloon {
+            width: 120px;
+            height: 145px;
+            background: radial-gradient(circle at 30% 30%, #ff7eb3, #ff758c);
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 20px 40px rgba(255, 117, 140, 0.4);
+            animation: float 3s ease-in-out infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+            user-select: none; /* Prevents text selection */
+        }
+
+        .balloon::before {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            width: 2px;
+            height: 40px;
+            background: rgba(255,255,255,0.7);
+        }
+
+        .tap-text {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            animation: pulse 1.5s infinite;
+        }
+
+        /* --- MAIN CARD STYLES --- */
+        #main-card {
+            display: none; /* Hidden initially */
+            position: relative;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        /* Voice Note Visualizer */
+        .voice-visualizer {
+            display: flex;
+            gap: 5px;
+            height: 40px;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .bar {
+            width: 6px;
+            background: #00f260;
+            border-radius: 10px;
+            animation: sound 0.8s infinite ease-in-out alternate;
+            box-shadow: 0 0 10px #00f260;
+        }
+        .bar:nth-child(odd) { background: #0575e6; box-shadow: 0 0 10px #0575e6; }
+        
+        /* Randomize delays for bars */
+        .bar:nth-child(1) { height: 20px; animation-delay: 0.1s; }
+        .bar:nth-child(2) { height: 35px; animation-delay: 0.3s; }
+        .bar:nth-child(3) { height: 50px; animation-delay: 0.0s; }
+        .bar:nth-child(4) { height: 30px; animation-delay: 0.2s; }
+        .bar:nth-child(5) { height: 45px; animation-delay: 0.4s; }
+        .bar:nth-child(6) { height: 25px; animation-delay: 0.1s; }
+        .bar:nth-child(7) { height: 35px; animation-delay: 0.3s; }
+
+        /* Message Text */
+        .message-container {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem; 
+            text-align: center;
+            padding: 20px;
+            width: 90%;
+            max-width: 600px;
+            min-height: 120px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out, transform 1.5s ease;
+        }
+
+        .glowing-final {
+            color: #ff0055;
+            text-shadow: 0 0 30px #ff0055, 0 0 60px #ff0055;
+            font-size: 3.5rem;
+        }
+
+        /* --- NEON RAIN STYLES --- */
+        .shape {
+            position: absolute;
+            top: -50px;
+            background: transparent;
+            opacity: 0.8;
+            animation: fall linear forwards;
+            z-index: 1;
+        }
+
+        /* Keyframes */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes sound {
+            0% { height: 10px; }
+            100% { height: 60px; }
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+        
+        /* Click effect */
+        .popped {
+            transform: scale(1.5);
+            opacity: 0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="intro-screen">
+        <div class="balloon" onclick="popBalloon()">🎈</div>
+        <div class="tap-text">Tap to open...</div>
+    </div>
+
+    <div id="main-card">
+        <div class="voice-visualizer">
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+
+        <div class="message-container" id="text-area">
+            </div>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="song.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        // --- CONFIGURATION: 20 LINES ---
+        const lines = [
+            "Hey Bhagyashiri ji...",             
+            "I hope you had a lovely day today.", 
+            "Just wanted to take this moment...", 
+            "To create a little vibe for you.",   
+            "Watch these neon lights fall...",    
+            "Just like my thoughts drift to you.",
+            "You are truly one in a million.",    
+            "Your smile is my favorite thing.",   
+            "Even in the dark, you shine bright.",
+            "This virtual world feels real...",   
+            "Because my feelings are true.",      
+            "I cherish every talk we have.",      
+            "You bring so much joy to my life.",  
+            "Take a deep breath and relax now.",  
+            "Forget all the stress of the day.",  
+            "Let the stars watch over you.",      
+            "You mean everything to me.",         
+            "So before you close your eyes...",   
+            "GOOD NIGHT 🌙",                      
+            "I LOVE YOU ❤️"                       
+        ];
+
+        const introScreen = document.getElementById('intro-screen');
+        const mainCard = document.getElementById('main-card');
+        const textArea = document.getElementById('text-area');
+        const music = document.getElementById('bg-music');
+        let isPopped = false;
+
+        // --- FUNCTION 1: POP THE BALLOON & PLAY MUSIC ---
+        function popBalloon() {
+            if(isPopped) return;
+            isPopped = true;
+
+            // 1. Play Music immediately on click (User Interaction)
+            music.volume = 0.5; // 50% volume shuru mein taaki dhamaka na ho
+            music.play().catch(error => {
+                console.log("Audio play failed (maybe file not found): ", error);
+                alert("Music file 'song.mp3' nahi mili! Check karo same folder mein hai na?");
+            });
+
+            // 2. Visual Pop Animation
+            introScreen.classList.add('popped');
+
+            // 3. Wait for animation then switch screens
+            setTimeout(() => {
+                introScreen.style.display = 'none';
+                mainCard.style.display = 'flex';
+                startExperience();
+            }, 500);
+        }
+
+        // --- FUNCTION 2: START THE SHOW ---
+        function startExperience() {
+            // Start Rain
+            setInterval(createNeonShape, 200);
+            
+            // Start Text Sequence
+            let index = 0;
+            
+            function showNextLine() {
+                if (index >= lines.length) return;
+
+                // Fade Out current
+                textArea.style.opacity = '0';
+                textArea.style.transform = 'translateY(20px)';
+
+                setTimeout(() => {
+                    // Update Text
+                    textArea.innerHTML = lines[index];
+                    
+                    // Special styling for last 2 lines
+                    if (index === 18 || index === 19) {
+                        textArea.classList.add('glowing-final');
+                    }
+
+                    // Fade In new
+                    textArea.style.opacity = '1';
+                    textArea.style.transform = 'translateY(0)';
+
+                    // Wait for 5 seconds before next line
+                    if (index < lines.length - 1) {
+                        setTimeout(showNextLine, 5000); 
+                    }
+                    
+                    index++;
+                }, 1000); 
+            }
+
+            showNextLine();
+        }
+
+        // --- FUNCTION 3: NEON RAIN GENERATOR ---
+        function createNeonShape() {
+            const shape = document.createElement('div');
+            shape.classList.add('shape');
+            
+            shape.style.left = Math.random() * 100 + 'vw';
+            const duration = Math.random() * 2 + 3; 
+            shape.style.animationDuration = duration + 's';
+
+            const size = Math.random() * 20 + 10;
+            shape.style.width = size + 'px';
+            shape.style.height = size + 'px';
+
+            const colors = ['#ff00cc', '#3333ff', '#00ffcc', '#ffff00'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            const type = Math.random();
+
+            shape.style.background = color;
+            shape.style.boxShadow = `0 0 10px ${color}, 0 0 20px ${color}`;
+
+            if (type < 0.33) {
+                shape.style.borderRadius = '50%';
+            } else if (type < 0.66) {
+                shape.style.borderRadius = '0%';
+            } else {
+                shape.style.clipPath = 'polygon(50% 0%, 0% 100%, 100% 100%)';
+                shape.style.background = color;
+            }
+
+            document.body.appendChild(shape);
+
+            setTimeout(() => {
+                shape.remove();
+            }, duration * 1000);
+        }
+
+    </script>
+</body>
+</html>
